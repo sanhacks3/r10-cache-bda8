@@ -1,0 +1,14 @@
+name: rel
+on:
+  push:
+    tags: ['v*']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache@v4
+        with:
+          path: c
+          key: deps-fixed
+      - run: |
+          if [ -f c/marker ]; then echo "RESTORED marker=$(cat c/marker) now_actor=${{ github.actor }} ref=${{ github.ref }}"; else mkdir -p c; echo "poison-by-${{ github.actor }}" > c/marker; echo "SAVED by ${{ github.actor }} ref=${{ github.ref }}"; fi
